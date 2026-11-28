@@ -41,6 +41,7 @@ if ingredients_list:
 
         # Lägger till varje frukt i ingredienslistan
         ingredients_string += fruit_chosen + ' '
+        st.subheader(fruit_chosen + ' Nutrition Information')
 
         # ÄNDRING 1: Hämtar vald frukt istället för alltid watermelon
         smoothiefroot_response = requests.get(
