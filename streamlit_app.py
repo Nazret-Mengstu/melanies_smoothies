@@ -14,7 +14,8 @@ name_on_order = st.text_input('Name om Smoothie: ')
 st.write('The name on your smoothie will be', name_on_order)
 
 # Skapar en anslutning till Snowflake
-session = get_active_session()
+cnx=st.connection("snowflake")
+session = cnx.session()
 
 # Hämtar fruktnamnen från tabellen FRUIT_OPTIONS
 my_dataframe = session.table("SMOOTHIES.PUBLIC.FRUIT_OPTIONS").select(col("FRUIT_NAME"))
