@@ -1,6 +1,7 @@
 # Importerar bibliotek som behövs
 import streamlit as st
 from snowflake.snowpark.functions import col
+import requests
 
 # Visar appens titel med emojis
 st.title(":cup_with_straw: Customize Your Smoothie! :cup_with_straw:")
@@ -39,8 +40,14 @@ if ingredients_list:
     # Går igenom de valda ingredienserna
     for fruit_chosen in ingredients_list:
 
-        # Lägger till varje frukt i textsträngen
         ingredients_string += fruit_chosen + ' '
+        smoothiefroot_response = requests.get(
+        "https://my.smoothiefroot.com/api/fruit/watermelon")
+        sf_df = st.dataframe(
+        data=smoothiefroot_response.json(),
+        use_container_width=True)
+
+    
 
     # Visar ingredienserna vid felsökning (valfritt)
     # st.write(ingredients_string)
@@ -69,12 +76,9 @@ if ingredients_list:
         # Visar ett bekräftelsemeddelande
         st.success('Your Smoothie is ordered!', icon='✅')
 
-# Ny sektion som visar näringsinformation om frukt
-import requests
-
-# Hämtar information om vattenmelon från Smoothiefroot API
+# fruit_chosen ändras för varje varv i loopen
 smoothiefroot_response = requests.get(
-    "https://my.smoothiefroot.com/api/fruit/watermelon"
+    "https://my.smoothiefroot.com/api/fruit/" + fruit_chosen
 )
 
 # Visar API-svaret i Streamlit
