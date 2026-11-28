@@ -10,12 +10,11 @@ st.title(":cup_with_straw: Customize Your Smoothie! :cup_with_straw:")
 st.write("Choose the fruits you want in your custom smoothie!")
 
 
-
 name_on_order = st.text_input('Name om Smoothie: ')
 st.write('The name on your smoothie will be', name_on_order)
 
 # Skapar en anslutning till Snowflake
-cnx=st.connection("snowflake")
+cnx = st.connection("snowflake")
 session = cnx.session()
 
 # Hämtar fruktnamnen från tabellen FRUIT_OPTIONS
@@ -40,14 +39,19 @@ if ingredients_list:
     # Går igenom de valda ingredienserna
     for fruit_chosen in ingredients_list:
 
+        # Lägger till varje frukt i ingredienslistan
         ingredients_string += fruit_chosen + ' '
-        smoothiefroot_response = requests.get(
-        "https://my.smoothiefroot.com/api/fruit/watermelon")
-        sf_df = st.dataframe(
-        data=smoothiefroot_response.json(),
-        use_container_width=True)
 
-    
+        # ÄNDRING 1: Hämtar vald frukt istället för alltid watermelon
+        smoothiefroot_response = requests.get(
+            "https://my.smoothiefroot.com/api/fruit/" + fruit_chosen
+        )
+
+        # Omvandlar API-svaret från JSON och visar det som en tabell
+        sf_df = st.dataframe(
+            data=smoothiefroot_response.json(),
+            use_container_width=True
+        )
 
     # Visar ingredienserna vid felsökning (valfritt)
     # st.write(ingredients_string)
@@ -57,10 +61,10 @@ if ingredients_list:
         INSERT INTO SMOOTHIES.PUBLIC.ORDERS (INGREDIENTS, NAME_ON_ORDER)
         VALUES ('""" + ingredients_string + """', '""" + name_on_order + """')
     """
-    
+
     # Visar SQL-frågan så att vi kan kontrollera den
     st.write(my_insert_stmt)
-    
+
     # st.stop() är bortkommenterad så att appen kan fortsätta
     # st.stop()
 
@@ -76,15 +80,4 @@ if ingredients_list:
         # Visar ett bekräftelsemeddelande
         st.success('Your Smoothie is ordered!', icon='✅')
 
-# fruit_chosen ändras för varje varv i loopen
-smoothiefroot_response = requests.get(
-    "https://my.smoothiefroot.com/api/fruit/" + fruit_chosen
-)
-
-# Visar API-svaret i Streamlit
-# st.text(smoothiefroot_response.json())
-# Omvandlar API-svaret från JSON och visar det som en tabell i Streamlit
-sf_df = st.dataframe(
-    data=smoothiefroot_response.json(),
-    use_container_width=True
-)
+# ÄNDRING 2: Den dubbla API-koden längst ner är borttagen
