@@ -68,3 +68,14 @@ if ingredients_list:
 
         # Visar ett bekräftelsemeddelande
         st.success('Your Smoothie is ordered!', icon='✅')
+
+# Ny sektion som visar näringsinformation om frukt
+import requests
+
+# Hämtar information om vattenmelon från Smoothiefroot API
+smoothiefroot_response = requests.get(
+    "https://my.smoothiefroot.com/api/fruit/watermelon"
+)
+
+# Visar API-svaret i Streamlit
+st.text(smoothiefroot_response)
