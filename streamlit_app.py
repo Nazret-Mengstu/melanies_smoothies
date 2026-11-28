@@ -78,4 +78,9 @@ smoothiefroot_response = requests.get(
 )
 
 # Visar API-svaret i Streamlit
-st.text(smoothiefroot_response.json())
+# st.text(smoothiefroot_response.json())
+# Omvandlar API-svaret från JSON och visar det som en tabell i Streamlit
+sf_df = st.dataframe(
+    data=smoothiefroot_response.json(),
+    use_container_width=True
+)
