@@ -18,15 +18,26 @@ cnx = st.connection("snowflake")
 session = cnx.session()
 
 # Hämtar fruktnamnen från tabellen FRUIT_OPTIONS
-my_dataframe = session.table("SMOOTHIES.PUBLIC.FRUIT_OPTIONS").select(col("FRUIT_NAME"))
+# Hämtar både fruktens visningsnamn och dess söknamn för API:et
+my_dataframe = session.table("SMOOTHIES.PUBLIC.FRUIT_OPTIONS").select(
+    col("FRUIT_NAME"),
+    col("SEARCH_ON")
+)
 
 # Visar tabellen med frukter (avkommentera om du vill se den)
 # st.dataframe(data=my_dataframe, use_container_width=True)
 
 # Skapar en multiselect där användaren kan välja ingredienser
+# Hämtar fruktnamnen som ska visas i listan
+fruit_names = [
+    row["FRUIT_NAME"]
+    for row in my_dataframe.select("FRUIT_NAME").collect()
+]
+
+# Låter användaren välja upp till fem frukter
 ingredients_list = st.multiselect(
     'Choose up to 5 ingredients:',
-    my_dataframe,
+    fruit_names,
     max_selections=5
 )
 
